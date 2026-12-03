@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josiah Alan-Lee</title>
-<meta name="description" content="Josiah Alan-Lee: network escalation and systems engineer. Carrier NOC escalations, binary wire protocols, and hardware signal routing.">
+<meta name="description" content="Josiah Alan-Lee: network operations, systems design, and independent creative technology projects.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,8 +12,12 @@
 <div class="page">
 
 <header class="top">
-  <a class="site" href="#top">josiahalanlee.github.io</a>
-  <nav aria-label="Sections">
+  <div class="masthead">
+    <a class="site" href="#top">josiahalanlee.github.io</a>
+    <span class="journal-title">Notes on systems &amp; instruments</span>
+    <span class="journal-label">Independent portfolio &nbsp;/&nbsp; working notes</span>
+  </div>
+  <nav aria-label="Contents">
     <a href="#lab">Protocol &amp; Signal Lab</a>
     <a href="#repos">Repositories</a>
     <a href="#notes">Field Notes</a>
@@ -25,13 +29,14 @@
 
 <div class="hero">
 <div class="intro">
+<p class="folio-label">Author &amp; scope</p>
 <p class="kicker">Mount Horeb, WI · Remote · Linux since 2007 · 10+ yrs NOC escalations</p>
 <h1>Josiah Alan-Lee</h1>
-<p class="role">Network Escalation &amp; Systems Engineer · Rust, C++ &amp; Linux · Binary Wire Protocols &amp; Hardware Signal Routing</p>
+<p class="role">Network operations · Systems design · Creative technology</p>
 
-<p>I spend my days diagnosing multi-vendor BGP, IPsec VPN, SD-WAN, and physical-layer transport pathologies on live carrier escalation bridges, and my nights writing <code>#![no_std]</code> Rust and C++17 DSP engines, Linux kernel USB quirks, deterministic asset compilers, and UDP/ADAT protocols that clock a basement full of DC-coupled Eurorack hardware without putting sockets on the audio thread.</p>
+<p>My professional background is in network operations, escalation support, and technical documentation. Outside of work, I design experimental music tools, software instruments, game systems, and computational art, often with modular synthesizers in the loop.</p>
 
-<p>What draws me to networking is what reliable networks make possible—and how clear wire formats, well-defined fault boundaries, and solid operational runbooks help teams resolve incidents calmly, even at 3:00 AM.</p>
+<p>I approach software primarily as a designer rather than a programmer. My role in these independent projects is to define the behavior, architecture, and creative direction, prototype ideas, and test the results. Much of the recent implementation is developed with AI assistance. The repositories document those experiments, not a claim of individual authorship of every line or expertise in every language used.</p>
 
 <p class="contact">
   <a href="https://github.com/JosiahAlanLee">GitHub (@JosiahAlanLee)</a>
@@ -40,22 +45,26 @@
 </p>
 </div>
 
+<aside class="abstract-panel" aria-label="Areas of practice">
+<p class="folio-label">Areas of practice</p>
 <dl class="skills">
   <dt>Routing &amp; tunnels</dt><dd>BGP · IPsec · SD-WAN — Meraki, Fortinet, Barracuda, Linux</dd>
   <dt>Optical &amp; packet</dt><dd>Tier 2/3 carrier NOC · 5 yrs dedicated OEM optical (NDA)</dd>
-  <dt>Systems code</dt><dd>Rust · C++17 · C99 · Python — zero-alloc DSP &amp; Linux 6.1 GKI</dd>
-  <dt>Wire &amp; hardware</dt><dd>BBL1 · SoundLink · ADAT — 40 B &amp; 336 B UDP + 9-ch ±10V CV</dd>
+  <dt>Systems design</dt><dd>Architecture · prototyping · testing · technical documentation</dd>
+  <dt>Creative technology</dt><dd>Audio tools · modular synthesis · procedural art · game systems</dd>
 </dl>
+</aside>
 </div>
 
 <section id="lab">
 <h2>Protocol &amp; Signal Lab</h2>
-<p class="sub">ByteBus LAN, SoundLink UDP &amp; basement modular routing</p>
+<p class="sub">Experiments in software and hardware synchronization</p>
 
-<p>Packet layouts and receiver rules from <a href="https://github.com/JosiahAlanLee/Leviathan">Leviathan</a> and <a href="https://github.com/JosiahAlanLee/Gorgon">Gorgon</a>, built to bridge deterministic trackers to physical synthesizers over standard UDP and 9-channel ADAT optical CV.</p>
+<p>Two small application-specific UDP formats used by <a href="https://github.com/JosiahAlanLee/Leviathan">Leviathan</a> and related experiments in <a href="https://github.com/JosiahAlanLee/Gorgon">Gorgon</a>. They emerged from a practical need to exchange tracker state with other software. They are project conventions, not proposed networking standards.</p>
 
 <h3>BBL1 frame — 40 bytes, little-endian</h3>
 <p class="source">State-only UDP frame · sent every 40 ms · 750 ms lease · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/bytebus_lan.rs">crates/leviathan-app/src/bytebus_lan.rs</a></p>
+<figure class="packet-figure">
 <div class="packet-map" aria-hidden="true">
   <div class="packet-scale"><span>0 B</span><span>40 B</span></div>
   <div class="packet-strip bbl">
@@ -66,8 +75,11 @@
     <span><b>Micros</b><small>8 B</small></span>
   </div>
 </div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
+<figcaption><b>Fig. 1.</b> BBL1 frame grouped into five equal eight-byte blocks. Field boundaries are given in Table 1.</figcaption>
+</figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="BBL1 packet fields">
 <table>
+  <caption><b>Table 1.</b> BBL1 field allocation.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Notes</th></tr></thead>
   <tbody>
     <tr><td>0..4</td><td>magic</td><td>ASCII <code>b"BBL1"</code></td></tr>
@@ -85,6 +97,7 @@
 
 <h3>SoundLink packet — 336 bytes, UDP 9477</h3>
 <p class="source"><code>#[repr(C)] SoundLinkPacket</code> · <code>assert!(PACKET_BYTES == 336)</code> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/link.rs">crates/leviathan-app/src/link.rs</a></p>
+<figure class="packet-figure">
 <div class="packet-map" aria-hidden="true">
   <div class="packet-scale"><span>0 B</span><span>336 B</span></div>
   <div class="packet-strip soundlink">
@@ -97,8 +110,11 @@
     <span><b>L6</b><small>48 B</small></span>
   </div>
 </div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
+<figcaption><b>Fig. 2.</b> SoundLink: one 48-byte header followed by six equal lane records.</figcaption>
+</figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="SoundLink packet fields">
 <table>
+  <caption><b>Table 2.</b> SoundLink record layout.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Part</th><th scope="col">Layout</th></tr></thead>
   <tbody>
     <tr><td>0..48</td><td>header</td><td>magic (8) · version (4) · bytes = 336 (4) · seq (8) · ts_ns (8) · play (1) · pad (7) · beat <code>f64</code> (8)</td></tr>
@@ -108,11 +124,21 @@
 </div>
 
 <h3>From tracker to Eurorack</h3>
+<p>The hardware side builds on the ADAT Lightpipe standard developed by Alesis and the optical control-voltage interfaces developed by <a href="https://www.expert-sleepers.co.uk/es3.html">Expert Sleepers (ES-3)</a> and <a href="https://www.expert-sleepers.co.uk/es6.html">Expert Sleepers (ES-6)</a>. Their <a href="https://www.expert-sleepers.co.uk/vcvrack_encoders.html">expansion encoders</a> also provide established ways to route gates and CV over digital audio. ByteBus is a separate project-level convention for eight data bits and a strobe; it does not replace ADAT or the Expert Sleepers encoding schemes. Its nine logical signals require an appropriate multichannel routing setup, not nine channels on a single ADAT link.</p>
+<figure class="system-figure">
+  <ol class="signal-plate" aria-label="Simplified hardware signal path">
+    <li><span class="block-id">A</span><b>Tracker</b><small>timing / CV generation</small></li>
+    <li><span class="block-id">B</span><b>Digital audio</b><small>channel transport</small></li>
+    <li><span class="block-id">C</span><b>CV interface</b><small>digital-to-analog conversion</small></li>
+    <li><span class="block-id">D</span><b>Modular</b><small>physical control signals</small></li>
+  </ol>
+  <figcaption><b>Fig. 3.</b> Simplified outbound control-signal path. The application UDP formats and physical audio transport are distinct layers; this is not a claim of a closed-loop hardware topology.</figcaption>
+</figure>
 <ol class="chain">
   <li><span class="stage">Master clock</span><span class="detail">Leviathan (Rust) &amp; Gorgon / HydraPy</span></li>
   <li><span class="stage">Thread boundary</span><span class="detail">Lock-free <code>rtrb</code> ring &amp; zero-alloc DSP — no sockets on the audio thread</span></li>
-  <li><span class="stage">Optical bus</span><span class="detail">9-channel ADAT ByteBus (channels 1–8 plus a strobe)</span></li>
-  <li><span class="stage">DC-coupled DAC</span><span class="detail">Expert Sleepers ES-3 &amp; ES-6 (±10 V CV)</span></li>
+  <li><span class="stage">Logical bus</span><span class="detail">ByteBus: eight data signals plus a strobe, routed through a suitable interface</span></li>
+  <li><span class="stage">CV interfaces</span><span class="detail">Expert Sleepers ES-3 (outputs) &amp; ES-6 (inputs), over ADAT Lightpipe</span></li>
   <li><span class="stage">East-coast sequencing</span><span class="detail">Behringer 2500 series (1027 / 1050 / 1047 / 1005)</span></li>
   <li><span class="stage">Waveshaping &amp; utility</span><span class="detail">TipTop Fold &amp; Z-DSP · Disting mk2 · Triplatt · A-138d</span></li>
   <li><span class="stage">Analog BBD &amp; a USB quirk</span><span class="detail">Strymon AA.1 → Moogerfooger MF-104M &amp; Venom (0763:2084)</span></li>
@@ -121,57 +147,57 @@
 
 <section id="repos">
 <h2>Repositories</h2>
-<p class="sub">Systems, kernel, DSP &amp; computational book repositories</p>
-<p>Selected from <a href="https://github.com/JosiahAlanLee?tab=repositories">26 public repositories on GitHub</a>.</p>
+<p class="sub">Independent projects, experiments &amp; publications</p>
+<p>Selected <a href="https://github.com/JosiahAlanLee?tab=repositories">public repositories on GitHub</a>. These are design and development projects at different stages of maturity; implementation details and current limitations are documented in the repositories.</p>
 <ul class="repos">
   <li><a class="name" href="https://github.com/JosiahAlanLee/Leviathan">Leviathan</a><span class="meta">Rust · BSD-3-Clause</span>
-    <p>Single-binary A/V tracker workstation across leviathan-core, leviathan-dsp, leviathan-gpu, and leviathan-app. Enforces <code>#![no_std]</code> and zero heap allocations in core/DSP (&lt;262,144 B SynthRack stack guard), 18 synthesis machines, lock-free cpal + rtrb rings, wgpu WGSL shaders, Heavy/Pure Data PCM export, and non-blocking BBL1 (40 B) + SoundLinkPacket (336 B, UDP :9477) wire protocols.</p></li>
+    <p>An experimental audio/visual tracker combining modular synthesis ideas, sampling, sequencing, shader feedback, and software-to-hardware synchronization. The design emphasizes predictable timing, repeatable renders, and separation of real-time audio from other work.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Leviathan_Droid">Leviathan_Droid</a><span class="meta">C++17 · Java · Python · BSD-3-Clause</span>
-    <p>Standalone Android NDK (AAudio + MIDI) 4-part, 32-voice synthesizer for Pixel 9 Pro with seqlock isolation, LDP1 Schema 7 (401 B, CRC32) Venom SysEx sidecar, and a fail-closed Linux 6.1 GKI kernel backport (12 unit tests) of upstream commits b3be0e5bed8a &amp; 4c0ec35e0113 fixing M-Audio Venom (0763:2084) USB GET_CUR hangs. <a href="https://github.com/JosiahAlanLee/Leviathan_Droid/blob/main/kernel/venom/README.md">kernel/venom README</a></p></li>
-  <li><a class="name" href="https://github.com/JosiahAlanLee/Armature">Armature</a><span class="meta">Rust · 0 dependencies</span>
-    <p>Headless, CPU-first procedural 3D geometry, surface, and articulation compiler in pure Rust (MSRV 1.75, zero external crate dependencies, 74 workspace tests). Implements 6-view orthographic conditioning, UV chart unwrapping, master-to-game BVH ray baking, dual-BVH 3D motion clearance verification, and binary GLB 2.0 / IQM v2 export.</p></li>
+    <p>An Android synthesizer and MIDI instrument project, including experiments with USB audio compatibility and M-Audio Venom integration. The repository also contains an experimental backport of existing upstream Linux USB fixes; see the <a href="https://github.com/JosiahAlanLee/Leviathan_Droid/blob/main/kernel/venom/README.md">kernel/venom README</a>.</p></li>
+  <li><a class="name" href="https://github.com/JosiahAlanLee/Armature">Armature</a><span class="meta">Rust</span>
+    <p>A headless procedural asset compiler for experimenting with repeatable 3D geometry, surface generation, rigging, and game-engine export. The aim is a portable workflow that can be tested without relying on a particular modeling application.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/DSP_Emulation">DSP_Emulation</a><span class="meta">C++ · BSD-3-Clause</span>
-    <p>Hardware-accurate vintage chip and bus emulations for VCV Rack 2 and Pure Data: OtisLab (Ensoniq ES5505 wavetable), SpoonBenderLab (ES5510), VastishLab (Kurzweil VAST DSP), CZishLab (phase distortion), PVXLab, SeanceLab, and ByteBusLab.</p></li>
+    <p>Experimental instruments and effects for VCV Rack and Pure Data, informed by vintage Ensoniq, Kurzweil, and Casio architectures. These are interpretations and emulation studies, not claims of circuit-level equivalence.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Gorgon">Gorgon</a><span class="meta">Python · C++ · BSD-3-Clause</span>
-    <p>Master-clock CV and A/V tracker coordinating HydraPy shaders, VCV Rack patches, and physical Eurorack modules via sample-exact clock, reset, 1V/oct pitch, gates, and 9-channel 0V/10V ADAT optical ByteBus.</p></li>
+    <p>A tracker and clocking experiment for coordinating HydraPy visuals, VCV Rack patches, and physical modular synthesizers using CV, gates, and ByteBus routing.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/doom-hydrapy">doom-hydrapy</a><span class="meta">C · Python · GPL-2.0</span>
-    <p>Runs doomgeneric (Freedoom) as a process-isolated C engine communicating over mmap shared framebuffers and stdio control pipes so live 3D raycast buffers route cleanly into HydraPy visual synthesis.</p></li>
+    <p>An experiment routing a doomgeneric/Freedoom framebuffer into HydraPy for live visual processing.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/hydrapy">hydrapy</a><span class="meta">Python · GLSL · AGPL-3.0-or-later</span>
-    <p>Python port of the Hydra live-coded video synthesizer coupled with hydrapy-tracker-3 (6 lanes, 128 patterns) for synchronized real-time GLSL feedback shaders and hardware modular clocking.</p></li>
+    <p>A Python adaptation of the Hydra live-coding video synthesizer, with experiments in sequencing, feedback, and synchronization with modular hardware.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/HydraPy_Diffusion">HydraPy_Diffusion</a><span class="meta">Python · PyTorch</span>
-    <p>Deterministic shader-sandwich and 6-view ControlNet conditioning pipeline using surface-pinned 3D integral noise so multi-angle diffusion textures bake onto game UV charts without view-to-view flicker.</p></li>
+    <p>Experiments combining shader-generated imagery, diffusion models, and multi-view conditioning for game textures.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/null_run">null_run</a><span class="meta">Python · ZScript · C · GPL-3.0</span>
-    <p>Freedoom/UZDoom survival-horror roguelike integrating Armature-compiled animated GLB/IQM rigs and Leviathan-authored Heavy/Pure Data C-compiled procedural soundtracks.</p></li>
+    <p>An independent survival-horror game in development using Freedoom and a modified UZDoom engine, with procedural assets and experimental sound design.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Codex-Intervallorum">Codex-Intervallorum</a><span class="meta">Python · C99 · SVG</span>
-    <p>Seven-book 7×10 in computational grimoire examining correction, operational authority, and NOC escalation hierarchies (<i>Pseudomonarchia Escalationum</i>). Includes a critical-path gate_window dispatch simulator, retrospective outage evidence limits, append-only Right of Reply provenance register, 2,880-mark 5-channel cipher verifier, and a 44-tube C99 Kelly–Lochbaum vocal tract. <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/research/evidence/README.md">Evidence &amp; limits</a></p></li>
+    <p>An experimental book series on authority, correction, and escalation. It combines writing, computational models, and visual systems. See the project’s <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/research/evidence/README.md">evidence and limitations</a>.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Codex_Speculorum">Codex_Speculorum</a><span class="meta">Python · SVG</span>
-    <p>Volume II companion computational book ('A book of mirrors') pairing deterministic 170×220 mm pen-plotter vector plates with structural essays on observation, feedback loops, and diagnostic distortion.</p></li>
+    <p>A companion book of pen-plotter drawings and essays on observation, feedback, and diagnostic distortion.</p></li>
 </ul>
 </section>
 
 <section id="notes">
 <h2>Field Notes</h2>
 <p class="sub">From the physical layer &amp; incident response</p>
-<p>What ten years of NOC triage taught me about Layer-1 physics, binary state invariants, and clear ownership during incidents.</p>
+<p>Notes from network operations, physical-layer troubleshooting, and independent systems experiments.</p>
 
 <div class="note">
   <p class="tag">Layer 1 · RJ45 / transit</p>
   <h3>Clock-regular packet loss caused by subway vibration</h3>
-  <p>When packet loss recurs on a clean, predictable schedule, engineers naturally suspect BGP keepalives, cron jobs, or policing bursts. One of my favorite real-world puzzles turned out to be mechanical: a passing subway train vibrating a demarcation closet just enough to unseat an RJ45 plug's contacts by micrometers on the transit timetable, dropping frames until the car cleared.</p>
+  <p>When packet loss recurs on a clean, predictable schedule, engineers naturally suspect BGP keepalives, cron jobs, or policing bursts. One of my favorite real-world puzzles turned out to be mechanical: vibration from a passing subway train appeared to disturb an RJ45 connection, with packet loss recurring around the transit timetable.</p>
   <p class="takeaway">Takeaway: never let Layer-3 telemetry talk you out of checking mechanical coupling and thermal/environmental realities in the trench.</p>
 </div>
 
 <div class="note">
   <p class="tag">Optical &amp; WAN · DWDM · BGP · IPsec</p>
   <h3>Five years on dedicated optical OEM escalations (under NDA)</h3>
-  <p>Before handling Tier 2/3 SD-WAN, BGP, and IPsec escalations at Comcast Business (formerly Nitel), I spent five years in a dedicated Tier 2/3 optical transport NOC supporting two global optical networking OEMs (client identities strictly under NDA) alongside low-latency HFT fiber routes—and later wrote the WikiCode/ServiceNow triage procedures that outsourced NOCs still read back to me on bridges today.</p>
+  <p>Before handling Tier 2/3 SD-WAN, BGP, and IPsec escalations at Comcast Business (formerly Nitel), I spent five years in a dedicated Tier 2/3 optical transport NOC supporting two global optical networking OEMs (client identities strictly under NDA) alongside low-latency HFT fiber routes—and later worked on WikiCode/ServiceNow triage procedures for NOC teams.</p>
   <p>Tooling: Wireshark packet captures, Cisco/Juniper CLI, Meraki/Fortinet/Barracuda SD-WAN, and scripted Linux IPsec endpoints.</p>
 </div>
 
 <div class="note">
   <p class="tag">Systems theory · Codex series</p>
   <h3>Why my satirical grimoires contain critical-path simulators</h3>
-  <p><a href="https://github.com/JosiahAlanLee/Codex-Intervallorum">Codex Intervallorum</a> and <a href="https://github.com/JosiahAlanLee/Codex_Speculorum">Codex Speculorum</a> look like 7×10 in esoteric books, because playful framing is a good way to model how escalation paths work (<i>Pseudomonarchia Escalationum</i>). Underneath the Latin titles sit a deterministic gate_window dispatch simulator, explicit <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/research/evidence/README.md">study-limit boundaries</a>, an append-only <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/objections/register.md">Right of Reply register</a>, a 2,880-mark verifier, and a 44-tube C99 vocal tract.</p>
+  <p><a href="https://github.com/JosiahAlanLee/Codex-Intervallorum">Codex Intervallorum</a> and <a href="https://github.com/JosiahAlanLee/Codex_Speculorum">Codex Speculorum</a> look like 7×10 in esoteric books, because playful framing is a good way to model how escalation paths work (<i>Pseudomonarchia Escalationum</i>). The books include an experimental dispatch simulator, explicit <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/research/evidence/README.md">study-limit boundaries</a>, an append-only <a href="https://github.com/JosiahAlanLee/Codex-Intervallorum/blob/main/docs/objections/register.md">Right of Reply register</a>, and other computational studies.</p>
   <p>Core question: who knows, who may act, who supplies resources, who bears consequences, and who can change the rule?</p>
 </div>
 </section>
@@ -183,7 +209,7 @@
 <div class="job">
   <span class="when">May 2024 – present</span>
   <span class="title">NOC Engineer II / NOC Analyst II — Comcast Business (formerly Nitel, acquired Spring 2025)</span>
-  <p>Senior Tier 2 escalation engineer handling Tier 3 routing, tunnel, and underlay/overlay incidents across enterprise SD-WAN (Cisco Meraki, Barracuda, Fortinet), dynamic BGP sessions, IPsec VPNs (hardware appliances and scripted Linux IPsec endpoints), Wireshark packet-level forensics, and Comcast CAFE.</p>
+  <p>Tier 2 escalation support, including routing, tunnel, and underlay/overlay incidents across enterprise SD-WAN (Cisco Meraki, Barracuda, Fortinet), dynamic BGP sessions, IPsec VPNs (hardware appliances and scripted Linux IPsec endpoints), Wireshark packet-level forensics, and Comcast CAFE.</p>
 </div>
 
 <div class="job">
@@ -195,7 +221,7 @@
 <div class="job">
   <span class="when">Mar 2016 – Apr 2024</span>
   <span class="title">INOC, an ITsavvy company (acquired by Xerox Holdings, Nov 2024) — Madison, WI &amp; remote</span>
-  <p><b>Knowledge Management Analyst</b> (Feb 2023 – Apr 2024): Engineered structured NOC runbooks, escalation matrices, and onboarding curricula in WikiCode and ServiceNow (proprietary procedures under NDA).</p>
+  <p><b>Knowledge Management Analyst</b> (Feb 2023 – Apr 2024): Developed NOC runbooks, escalation matrices, and onboarding materials in WikiCode and ServiceNow (proprietary procedures under NDA).</p>
   <p><b>NOC Engineer II / Change &amp; Configuration Analyst</b> (Feb 2018 – Feb 2023): Dedicated Tier 2/3 optical transport NOC supporting two global optical networking OEMs (under NDA) and low-latency HFT fiber networks; Cisco/Juniper OS, Linux/Perl/Bash/Python/JS/SQL tooling, CMDB maintenance, and a year-long wireless carrier SOP overhaul.</p>
   <p><b>Associate NOC Technician &amp; CSR</b> (Mar 2016 – Feb 2018): 24×7 alarm triage, carrier circuit testing, and multi-party incident bridge coordination.</p>
 </div>
@@ -215,7 +241,7 @@
 </main>
 
 <footer>
-  <span>Josiah Alan-Lee</span>
+  <span class="colophon">Notes on systems &amp; instruments · Josiah Alan-Lee</span>
   <span>No tracking scripts, cookies, or ad-tech</span>
   <a href="https://github.com/JosiahAlanLee">GitHub</a>
   <a href="https://www.linkedin.com/in/josiahsalanlee/">LinkedIn</a>
