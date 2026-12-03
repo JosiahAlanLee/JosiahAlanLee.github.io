@@ -8,11 +8,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <div class="page">
 
 <header class="top">
   <a class="site" href="#top">josiahalanlee.github.io</a>
-  <nav>
+  <nav aria-label="Sections">
     <a href="#lab">Protocol &amp; Signal Lab</a>
     <a href="#repos">Repositories</a>
     <a href="#notes">Field Notes</a>
@@ -20,8 +21,10 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
+<div class="hero">
+<div class="intro">
 <p class="kicker">Mount Horeb, WI · Remote · Linux since 2007 · 10+ yrs NOC escalations</p>
 <h1>Josiah Alan-Lee</h1>
 <p class="role">Network Escalation &amp; Systems Engineer · Rust, C++ &amp; Linux · Binary Wire Protocols &amp; Hardware Signal Routing</p>
@@ -35,6 +38,7 @@
   <a href="https://www.linkedin.com/in/josiahsalanlee/">LinkedIn</a>
   <a href="mailto:josiahalanlee@gmail.com">josiahalanlee@gmail.com</a>
 </p>
+</div>
 
 <dl class="skills">
   <dt>Routing &amp; tunnels</dt><dd>BGP · IPsec · SD-WAN — Meraki, Fortinet, Barracuda, Linux</dd>
@@ -42,6 +46,7 @@
   <dt>Systems code</dt><dd>Rust · C++17 · C99 · Python — zero-alloc DSP &amp; Linux 6.1 GKI</dd>
   <dt>Wire &amp; hardware</dt><dd>BBL1 · SoundLink · ADAT — 40 B &amp; 336 B UDP + 9-ch ±10V CV</dd>
 </dl>
+</div>
 
 <section id="lab">
 <h2>Protocol &amp; Signal Lab</h2>
@@ -51,9 +56,19 @@
 
 <h3>BBL1 frame — 40 bytes, little-endian</h3>
 <p class="source">State-only UDP frame · sent every 40 ms · 750 ms lease · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/bytebus_lan.rs">crates/leviathan-app/src/bytebus_lan.rs</a></p>
-<div class="table-wrap">
+<div class="packet-map" aria-hidden="true">
+  <div class="packet-scale"><span>0 B</span><span>40 B</span></div>
+  <div class="packet-strip bbl">
+    <span><b>Prefix</b><small>8 B</small></span>
+    <span><b>Session</b><small>8 B</small></span>
+    <span><b>Seq</b><small>8 B</small></span>
+    <span><b>Pub.</b><small>8 B</small></span>
+    <span><b>Micros</b><small>8 B</small></span>
+  </div>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
 <table>
-  <thead><tr><th>Bytes</th><th>Field</th><th>Notes</th></tr></thead>
+  <thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Notes</th></tr></thead>
   <tbody>
     <tr><td>0..4</td><td>magic</td><td>ASCII <code>b"BBL1"</code></td></tr>
     <tr><td>4</td><td>has_word</td><td>0 or 1 — the <code>Option&lt;u8&gt;</code> discriminant</td></tr>
@@ -70,9 +85,21 @@
 
 <h3>SoundLink packet — 336 bytes, UDP 9477</h3>
 <p class="source"><code>#[repr(C)] SoundLinkPacket</code> · <code>assert!(PACKET_BYTES == 336)</code> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/link.rs">crates/leviathan-app/src/link.rs</a></p>
-<div class="table-wrap">
+<div class="packet-map" aria-hidden="true">
+  <div class="packet-scale"><span>0 B</span><span>336 B</span></div>
+  <div class="packet-strip soundlink">
+    <span><b>Header</b><small>48 B</small></span>
+    <span><b>L1</b><small>48 B</small></span>
+    <span><b>L2</b><small>48 B</small></span>
+    <span><b>L3</b><small>48 B</small></span>
+    <span><b>L4</b><small>48 B</small></span>
+    <span><b>L5</b><small>48 B</small></span>
+    <span><b>L6</b><small>48 B</small></span>
+  </div>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
 <table>
-  <thead><tr><th>Bytes</th><th>Part</th><th>Layout</th></tr></thead>
+  <thead><tr><th scope="col">Bytes</th><th scope="col">Part</th><th scope="col">Layout</th></tr></thead>
   <tbody>
     <tr><td>0..48</td><td>header</td><td>magic (8) · version (4) · bytes = 336 (4) · seq (8) · ts_ns (8) · play (1) · pad (7) · beat <code>f64</code> (8)</td></tr>
     <tr><td>48..336</td><td>6 lanes × 48</td><td>machine <code>u16</code> (2) · mask <code>u16</code> (2) · params <code>[f32; 8]</code> (32) · gate <code>f32</code> (4) · velocity <code>f32</code> (4) · pitch <code>f32</code> (4)</td></tr>
@@ -82,13 +109,13 @@
 
 <h3>From tracker to Eurorack</h3>
 <ol class="chain">
-  <li><span class="stage">Master clock</span>Leviathan (Rust) &amp; Gorgon / HydraPy</li>
-  <li><span class="stage">Thread boundary</span>Lock-free <code>rtrb</code> ring &amp; zero-alloc DSP — no sockets on the audio thread</li>
-  <li><span class="stage">Optical bus</span>9-channel ADAT ByteBus (channels 1–8 plus a strobe)</li>
-  <li><span class="stage">DC-coupled DAC</span>Expert Sleepers ES-3 &amp; ES-6 (±10 V CV)</li>
-  <li><span class="stage">East-coast sequencing</span>Behringer 2500 series (1027 / 1050 / 1047 / 1005)</li>
-  <li><span class="stage">Waveshaping &amp; utility</span>TipTop Fold &amp; Z-DSP · Disting mk2 · Triplatt · A-138d</li>
-  <li><span class="stage">Analog BBD &amp; a USB quirk</span>Strymon AA.1 → Moogerfooger MF-104M &amp; Venom (0763:2084)</li>
+  <li><span class="stage">Master clock</span><span class="detail">Leviathan (Rust) &amp; Gorgon / HydraPy</span></li>
+  <li><span class="stage">Thread boundary</span><span class="detail">Lock-free <code>rtrb</code> ring &amp; zero-alloc DSP — no sockets on the audio thread</span></li>
+  <li><span class="stage">Optical bus</span><span class="detail">9-channel ADAT ByteBus (channels 1–8 plus a strobe)</span></li>
+  <li><span class="stage">DC-coupled DAC</span><span class="detail">Expert Sleepers ES-3 &amp; ES-6 (±10 V CV)</span></li>
+  <li><span class="stage">East-coast sequencing</span><span class="detail">Behringer 2500 series (1027 / 1050 / 1047 / 1005)</span></li>
+  <li><span class="stage">Waveshaping &amp; utility</span><span class="detail">TipTop Fold &amp; Z-DSP · Disting mk2 · Triplatt · A-138d</span></li>
+  <li><span class="stage">Analog BBD &amp; a USB quirk</span><span class="detail">Strymon AA.1 → Moogerfooger MF-104M &amp; Venom (0763:2084)</span></li>
 </ol>
 </section>
 
