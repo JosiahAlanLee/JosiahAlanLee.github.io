@@ -12,8 +12,12 @@
 <div class="page">
 
 <header class="top">
-  <a class="site" href="#top">josiahalanlee.github.io</a>
-  <nav aria-label="Sections">
+  <div class="masthead">
+    <a class="site" href="#top">josiahalanlee.github.io</a>
+    <span class="journal-title">Notes on systems &amp; instruments</span>
+    <span class="journal-label">Independent portfolio &nbsp;/&nbsp; working notes</span>
+  </div>
+  <nav aria-label="Contents">
     <a href="#lab">Protocol &amp; Signal Lab</a>
     <a href="#repos">Repositories</a>
     <a href="#notes">Field Notes</a>
@@ -25,6 +29,7 @@
 
 <div class="hero">
 <div class="intro">
+<p class="folio-label">Author &amp; scope</p>
 <p class="kicker">Mount Horeb, WI · Remote · Linux since 2007 · 10+ yrs NOC escalations</p>
 <h1>Josiah Alan-Lee</h1>
 <p class="role">Network operations · Systems design · Creative technology</p>
@@ -40,12 +45,15 @@
 </p>
 </div>
 
+<aside class="abstract-panel" aria-label="Areas of practice">
+<p class="folio-label">Areas of practice</p>
 <dl class="skills">
   <dt>Routing &amp; tunnels</dt><dd>BGP · IPsec · SD-WAN — Meraki, Fortinet, Barracuda, Linux</dd>
   <dt>Optical &amp; packet</dt><dd>Tier 2/3 carrier NOC · 5 yrs dedicated OEM optical (NDA)</dd>
   <dt>Systems design</dt><dd>Architecture · prototyping · testing · technical documentation</dd>
   <dt>Creative technology</dt><dd>Audio tools · modular synthesis · procedural art · game systems</dd>
 </dl>
+</aside>
 </div>
 
 <section id="lab">
@@ -56,6 +64,7 @@
 
 <h3>BBL1 frame — 40 bytes, little-endian</h3>
 <p class="source">State-only UDP frame · sent every 40 ms · 750 ms lease · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/bytebus_lan.rs">crates/leviathan-app/src/bytebus_lan.rs</a></p>
+<figure class="packet-figure">
 <div class="packet-map" aria-hidden="true">
   <div class="packet-scale"><span>0 B</span><span>40 B</span></div>
   <div class="packet-strip bbl">
@@ -66,8 +75,11 @@
     <span><b>Micros</b><small>8 B</small></span>
   </div>
 </div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
+<figcaption><b>Fig. 1.</b> BBL1 frame grouped into five equal octets. Field boundaries are given in Table 1.</figcaption>
+</figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="BBL1 packet fields">
 <table>
+  <caption><b>Table 1.</b> BBL1 field allocation.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Notes</th></tr></thead>
   <tbody>
     <tr><td>0..4</td><td>magic</td><td>ASCII <code>b"BBL1"</code></td></tr>
@@ -85,6 +97,7 @@
 
 <h3>SoundLink packet — 336 bytes, UDP 9477</h3>
 <p class="source"><code>#[repr(C)] SoundLinkPacket</code> · <code>assert!(PACKET_BYTES == 336)</code> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/link.rs">crates/leviathan-app/src/link.rs</a></p>
+<figure class="packet-figure">
 <div class="packet-map" aria-hidden="true">
   <div class="packet-scale"><span>0 B</span><span>336 B</span></div>
   <div class="packet-strip soundlink">
@@ -97,8 +110,11 @@
     <span><b>L6</b><small>48 B</small></span>
   </div>
 </div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Packet fields">
+<figcaption><b>Fig. 2.</b> SoundLink: one 48-byte header followed by six equal lane records.</figcaption>
+</figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="SoundLink packet fields">
 <table>
+  <caption><b>Table 2.</b> SoundLink record layout.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Part</th><th scope="col">Layout</th></tr></thead>
   <tbody>
     <tr><td>0..48</td><td>header</td><td>magic (8) · version (4) · bytes = 336 (4) · seq (8) · ts_ns (8) · play (1) · pad (7) · beat <code>f64</code> (8)</td></tr>
@@ -109,6 +125,15 @@
 
 <h3>From tracker to Eurorack</h3>
 <p>The hardware side builds on the ADAT Lightpipe standard developed by Alesis and the optical control-voltage interfaces developed by <a href="https://www.expert-sleepers.co.uk/es3.html">Expert Sleepers (ES-3)</a> and <a href="https://www.expert-sleepers.co.uk/es6.html">Expert Sleepers (ES-6)</a>. Their <a href="https://www.expert-sleepers.co.uk/vcvrack_encoders.html">expansion encoders</a> also provide established ways to route gates and CV over digital audio. ByteBus is a separate project-level convention for eight data bits and a strobe; it does not replace ADAT or the Expert Sleepers encoding schemes. Its nine logical signals require an appropriate multichannel routing setup, not nine channels on a single ADAT link.</p>
+<figure class="system-figure">
+  <ol class="signal-plate" aria-label="Simplified hardware signal path">
+    <li><span class="block-id">A</span><b>Tracker</b><small>timing / CV generation</small></li>
+    <li><span class="block-id">B</span><b>Digital audio</b><small>channel transport</small></li>
+    <li><span class="block-id">C</span><b>CV interface</b><small>digital-to-analog conversion</small></li>
+    <li><span class="block-id">D</span><b>Modular</b><small>physical control signals</small></li>
+  </ol>
+  <figcaption><b>Fig. 3.</b> Simplified outbound control-signal path. The application UDP formats and physical audio transport are distinct layers; this is not a claim of a closed-loop hardware topology.</figcaption>
+</figure>
 <ol class="chain">
   <li><span class="stage">Master clock</span><span class="detail">Leviathan (Rust) &amp; Gorgon / HydraPy</span></li>
   <li><span class="stage">Thread boundary</span><span class="detail">Lock-free <code>rtrb</code> ring &amp; zero-alloc DSP — no sockets on the audio thread</span></li>
@@ -216,7 +241,7 @@
 </main>
 
 <footer>
-  <span>Josiah Alan-Lee</span>
+  <span class="colophon">Notes on systems &amp; instruments · Josiah Alan-Lee</span>
   <span>No tracking scripts, cookies, or ad-tech</span>
   <a href="https://github.com/JosiahAlanLee">GitHub</a>
   <a href="https://www.linkedin.com/in/josiahsalanlee/">LinkedIn</a>
