@@ -18,6 +18,7 @@
     <span class="journal-label">Independent portfolio &nbsp;/&nbsp; working notes</span>
   </div>
   <nav aria-label="Contents">
+    <a href="#progress">Current Work</a>
     <a href="#lab">Protocol &amp; Signal Lab</a>
     <a href="#instruments">Instrument Studies</a>
     <a href="#repos">Repositories</a>
@@ -57,6 +58,44 @@
 </aside>
 </div>
 
+<section id="progress">
+<h2>Current Work</h2>
+<p class="sub">Development log · changes merged <time datetime="2026-12-04">4</time>–<time datetime="2026-12-06">6 December 2026</time> · UTC</p>
+
+<p>Most of this period's work was in Leviathan. The tracker now has eight note lanes instead of six. A tempo-synced delay and a looper can be patched onto a single voice. The mixer has meters, a spectrum view and an equalizer, and the same measurements can be written as JSON from a command-line render. The tracker can also send MIDI clock, transport and notes to an external instrument or sequencer.</p>
+<p>Scenes can follow the song's transport and respond to the mix. Work also continued on the connections between applications: HydraPy can read SoundLink snapshots or ByteBus LAN state as signals in a visual patch. Table 1 lists the changes, most recent first; the sections that follow describe the protocols and instruments in more detail.</p>
+
+<figure class="system-figure">
+  <a href="leviathan-tracker.jpg"><img src="leviathan-tracker.jpg" width="1280" height="800" loading="lazy" alt="Leviathan playing a pattern, with a green playhead across eight note lanes and a blue Aquifer Swarm scene beside the grid"></a>
+  <figcaption><b>Fig. 1.</b> The first-session pattern playing in Leviathan, with note and control lanes, stereo meters and the Aquifer Swarm scene in the Scene deck. Captured from <a href="https://github.com/JosiahAlanLee/Leviathan/commit/1c7ed6e"><code>1c7ed6e</code></a> on <time datetime="2026-12-06">6 December 2026</time>.</figcaption>
+</figure>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Development merges">
+<table>
+  <caption><b>Table 1.</b> Selected changes merged in the period, most recent first. Dates are UTC.</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Expanded the tracker to eight lanes, starting each at center pan, and extended native SoundLink to match. Live MIDI output sends clock, transport and routed notes to a selected port (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/179">#179</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/180">#180</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Added mixer meters, a spectrum view, visual EQ and JSON probes for renders. Drive shapes lanes, the master and Echo feedback. Patch Studio gained a VCA, a stereo mixer, explicit lane return modes and gate-controlled Séance freeze (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/181">#181</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/183">#183</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Ported Droid oscillators and dynamic sources to Rust tracker voices, with graph instruments and shared capture banks for Granular memory and Spectral imprint in Patch Studio (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/182">#182</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/185">#185</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/192">#192</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Added an ESQ-1-inspired hybrid voice with generated wavetables in the tracker and a polyphonic Patch Studio node with its own patch (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/198">#198</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Heavy export now carries mixer EQ, Drive and floating-point BEND/Echo into generated audio code. Comparisons cover matching inputs and static settings at 48 kHz in scalar mode with ESP off (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/190">#190</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Repaired session saves and undo, stereo inserts and looper continuity, optical capture and morph routing. Integrated the aligned control editor and transport-driven composition clock. Corrected file and CLI workflows, including export of the separate AUX return stem (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/172">#172</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/173">#173</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/174">#174</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/175">#175</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/176">#176</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/184">#184</a>).</td></tr>
+    <tr><td><time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Reworked the README as a project tour and added separate installation and first-session guides (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/199">#199</a>).</td></tr>
+    <tr><td><time datetime="2026-12-05">5</time>–<time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Pickup Looper records and overdubs stereo loops of a musical length. The Patch Studio Delay can follow tempo with straight, dotted or triplet subdivisions and tone filtering in the feedback path (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/170">#170</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/195">#195</a>).</td></tr>
+    <tr><td><time datetime="2026-12-05">5 Dec</time></td><td>Leviathan</td><td>Added per-pattern Control Lanes and an A/B fader for saved audio and visual settings. The <code>--catalog</code>, <code>--validate</code> and <code>--inspect</code> commands expose the project format and check settings, including machines selected by step locks (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/152">#152</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/162">#162</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/163">#163</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/165">#165</a>).</td></tr>
+    <tr><td><time datetime="2026-12-05">5 Dec</time></td><td>Leviathan</td><td>Added the Aquifer Swarm scene and an optical reader that scans live visuals into sound. An opt-in shader input carries master level, band energy and onset data (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/147">#147</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/156">#156</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/168">#168</a>).</td></tr>
+    <tr><td><time datetime="2026-12-05">5 Dec</time></td><td>hydrapy</td><td>Added SimTexture shader export with an optional CRT display pass and a luminance-change check. The live bridge can feed SoundLink snapshot and ByteBus LAN state into HydraPy patches and drive SimTexture parameters (<a href="https://github.com/JosiahAlanLee/hydrapy/pull/103">#103</a>, <a href="https://github.com/JosiahAlanLee/hydrapy/pull/104">#104</a>).</td></tr>
+    <tr><td><time datetime="2026-12-04">4</time>–<time datetime="2026-12-05">5 Dec</time></td><td>Leviathan</td><td>Made Patch Studio editable alongside the tracker and usable in native WAV renders. Added percussion, an ANS-inspired optical synth and a KB3-inspired organ, plus resampling with audition before keeping a take (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/123">#123</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/132">#132</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/133">#133</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/138">#138</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/146">#146</a>).</td></tr>
+    <tr><td><time datetime="2026-12-04">4</time>–<time datetime="2026-12-05">5 Dec</time></td><td>Leviathan</td><td>Added OPZ as a selectable FM4 backend with a register editor, K2000-inspired DSP with shared note allocation and stereo keymaps, and tracker voices for analog-style percussion, wavetable synthesis, bass and a SID-style oscillator (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/98">#98</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/103">#103</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/110">#110</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/115">#115</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/116">#116</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/117">#117</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/149">#149</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/158">#158</a>).</td></tr>
+    <tr><td><time datetime="2026-12-04">4</time>–<time datetime="2026-12-05">5 Dec</time></td><td>Gorgon</td><td>Defined the GORGLNK2 held-state snapshot and added conformance fixtures. Machine IDs are interpreted by the receiver (<a href="https://github.com/JosiahAlanLee/Gorgon/pull/79">#79</a>, <a href="https://github.com/JosiahAlanLee/Gorgon/pull/80">#80</a>, <a href="https://github.com/JosiahAlanLee/Gorgon/pull/82">#82</a>). The Python diagnostic receiver merged into the specification branch (<a href="https://github.com/JosiahAlanLee/Gorgon/pull/81">#81</a>).</td></tr>
+    <tr><td><time datetime="2026-12-04">4 Dec</time></td><td>HydraPy<wbr>_Diffusion</td><td>Documented how labeled mix variants are made and measured, and how a full-resolution paint pass preserves detail on models with densely divided UV maps (<a href="https://github.com/JosiahAlanLee/HydraPy_Diffusion/pull/6">#6</a>).</td></tr>
+    <tr><td><time datetime="2026-12-04">4</time>–<time datetime="2026-12-06">6 Dec</time></td><td>Leviathan</td><td>Merged 51 pull requests adding tests covering DSP, sequencing, visual processing and project diagnostics, including tests for the shared resampler, optical reader and Droid capture memory (<a href="https://github.com/JosiahAlanLee/Leviathan/pull/82">#82</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/159">#159</a>, <a href="https://github.com/JosiahAlanLee/Leviathan/pull/197">#197</a>).</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
 <section id="lab">
 <h2>Protocol &amp; Signal Lab</h2>
 <p class="sub">Experiments in software and hardware synchronization</p>
@@ -76,11 +115,11 @@
     <span><b>Micros</b><small>8 B</small></span>
   </div>
 </div>
-<figcaption><b>Fig. 1.</b> BBL1 frame grouped into five equal eight-byte blocks. Field boundaries are given in Table 1.</figcaption>
+<figcaption><b>Fig. 2.</b> BBL1 frame grouped into five equal eight-byte blocks. Field boundaries are given in Table 2.</figcaption>
 </figure>
 <div class="table-wrap" tabindex="0" role="region" aria-label="BBL1 packet fields">
 <table>
-  <caption><b>Table 1.</b> BBL1 field allocation.</caption>
+  <caption><b>Table 2.</b> BBL1 field allocation.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Field</th><th scope="col">Notes</th></tr></thead>
   <tbody>
     <tr><td>0..4</td><td>magic</td><td>ASCII <code>b"BBL1"</code></td></tr>
@@ -101,7 +140,7 @@
 <p>ByteBus Studio extends the state transport with a separate supervisory layer: configured stream routing, session-aware relay observations, and client health. The distinction is deliberate. Musical state, synthesis timing, and operational telemetry are different kinds of information, with different failure and expiry semantics. The implementation spans Leviathan, <a href="https://github.com/JosiahAlanLee/Gorgon/pull/78">Gorgon</a>, and <a href="https://github.com/JosiahAlanLee/Leviathan_Droid/pull/25">Leviathan Droid</a>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ByteBus protocol planes">
 <table>
-  <caption><b>Table 2.</b> Separate transport and supervisory messages.</caption>
+  <caption><b>Table 3.</b> Separate transport and supervisory messages.</caption>
   <thead><tr><th scope="col">Frame</th><th scope="col">Size</th><th scope="col">Function</th></tr></thead>
   <tbody>
     <tr><td>BBL1</td><td>40 B</td><td>Held musical state; 25 Hz publication and 750 ms state lease.</td></tr>
@@ -117,16 +156,16 @@
     <li><span class="block-id">C</span><b>Health</b><small>BBQ1 probes / BBC1 replies</small></li>
     <li><span class="block-id">D</span><b>Inspector</b><small>client state / relay host pressure</small></li>
   </ol>
-  <figcaption><b>Fig. 2.</b> Logical supervision path, not a serial audio signal chain. Health reports do not enter the modulation path or renew the musical state lease.</figcaption>
+  <figcaption><b>Fig. 3.</b> Logical supervision path, not a serial audio signal chain. Health reports do not enter the modulation path or renew the musical state lease.</figcaption>
 </figure>
 <p>The Android client can report callback counts, missed deadlines, xruns and p99 callback load; the other clients currently mark unsupported audio counters as unavailable rather than zero. On Linux the relay also samples kernel pressure stall information (CPU, memory and I/O <code>avg10</code>), exposing system-wide relay-host contention alongside the application observations.</p>
 <p>This is a private-LAN monitoring and routing experiment, not a remote administration protocol. The routing matrix is configured through validated session files. Source/session validation is not authentication; remote commands, discovery, clock synchronization and per-node kernel telemetry are not implemented in this version. Network activity remains outside the audio callback.</p>
 
-<h3>SoundLink packet — 336 bytes, UDP 9477</h3>
-<p class="source"><code>#[repr(C)] SoundLinkPacket</code> · <code>assert!(PACKET_BYTES == 336)</code> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/link.rs">crates/leviathan-app/src/link.rs</a></p>
+<h3>SoundLink UDP v3 — 432 bytes, loopback port 9477 by default</h3>
+<p class="source"><code>#[repr(C)] SoundLinkPacket</code> · <code>assert!(PACKET_BYTES == 432)</code> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/link.rs">crates/leviathan-app/src/link.rs</a></p>
 <figure class="packet-figure">
 <div class="packet-map" aria-hidden="true">
-  <div class="packet-scale"><span>0 B</span><span>336 B</span></div>
+  <div class="packet-scale"><span>0 B</span><span>432 B</span></div>
   <div class="packet-strip soundlink">
     <span><b>Header</b><small>48 B</small></span>
     <span><b>L1</b><small>48 B</small></span>
@@ -135,20 +174,24 @@
     <span><b>L4</b><small>48 B</small></span>
     <span><b>L5</b><small>48 B</small></span>
     <span><b>L6</b><small>48 B</small></span>
+    <span><b>L7</b><small>48 B</small></span>
+    <span><b>L8</b><small>48 B</small></span>
   </div>
 </div>
-<figcaption><b>Fig. 3.</b> SoundLink: one 48-byte header followed by six equal lane records.</figcaption>
+<figcaption><b>Fig. 4.</b> Native SoundLink v3 has one 48-byte header followed by eight 48-byte lane records.</figcaption>
 </figure>
 <div class="table-wrap" tabindex="0" role="region" aria-label="SoundLink packet fields">
 <table>
-  <caption><b>Table 3.</b> SoundLink record layout.</caption>
+  <caption><b>Table 4.</b> Native SoundLink v3 record layout, little-endian.</caption>
   <thead><tr><th scope="col">Bytes</th><th scope="col">Part</th><th scope="col">Layout</th></tr></thead>
   <tbody>
-    <tr><td>0..48</td><td>header</td><td>magic (8) · version (4) · bytes = 336 (4) · seq (8) · ts_ns (8) · play (1) · pad (7) · beat <code>f64</code> (8)</td></tr>
-    <tr><td>48..336</td><td>6 lanes × 48</td><td>machine <code>u16</code> (2) · mask <code>u16</code> (2) · params <code>[f32; 8]</code> (32) · gate <code>f32</code> (4) · velocity <code>f32</code> (4) · pitch <code>f32</code> (4)</td></tr>
+    <tr><td>0..48</td><td>header</td><td>magic (8) · version = 3 (4) · bytes = 432 (4) · seq (8) · ts_ns (8) · play (1) · pad (7) · beat <code>f64</code> (8)</td></tr>
+    <tr><td>48..432</td><td>8 lanes × 48</td><td>machine <code>i16</code> (2) · mask <code>u16</code> (2) · params <code>[f32; 8]</code> (32) · gate <code>f32</code> (4) · velocity <code>f32</code> (4) · pitch <code>f32</code> (4)</td></tr>
   </tbody>
 </table>
 </div>
+
+<p>With LINK enabled, the tracker sends over IPv4 loopback. Legacy UDP v2 and GORGLNK2 v1 are selectable compatibility modes. Each sends only lanes 1–6 in a 336-byte datagram.</p>
 
 <h3>From tracker to Eurorack</h3>
 <p>The hardware side builds on the ADAT Lightpipe standard developed by Alesis and the optical control-voltage interfaces developed by <a href="https://www.expert-sleepers.co.uk/es3.html">Expert Sleepers (ES-3)</a> and <a href="https://www.expert-sleepers.co.uk/es6.html">Expert Sleepers (ES-6)</a>. Their <a href="https://www.expert-sleepers.co.uk/vcvrack_encoders.html">expansion encoders</a> also provide established ways to route gates and CV over digital audio. ByteBus is a separate project-level convention for eight data bits and a strobe; it does not replace ADAT or the Expert Sleepers encoding schemes. Its nine logical signals require an appropriate multichannel routing setup, not nine channels on a single ADAT link.</p>
@@ -159,7 +202,7 @@
     <li><span class="block-id">C</span><b>CV interface</b><small>digital-to-analog conversion</small></li>
     <li><span class="block-id">D</span><b>Modular</b><small>physical control signals</small></li>
   </ol>
-  <figcaption><b>Fig. 4.</b> Simplified outbound control-signal path. The application UDP formats and physical audio transport are distinct layers; this is not a claim of a closed-loop hardware topology.</figcaption>
+  <figcaption><b>Fig. 5.</b> Simplified outbound control-signal path. The application UDP formats and physical audio transport are distinct layers; this is not a claim of a closed-loop hardware topology.</figcaption>
 </figure>
 <ol class="chain">
   <li><span class="stage">Master clock</span><span class="detail">Leviathan (Rust) &amp; Gorgon / HydraPy</span></li>
@@ -180,10 +223,11 @@
 <h3>Chip-level synthesis &amp; editing</h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Chip emulation studies">
 <table>
-  <caption><b>Table 4.</b> Register-level implementations and their integration status.</caption>
+  <caption><b>Table 5.</b> Register-level implementations and their integration status.</caption>
   <thead><tr><th scope="col">Device</th><th scope="col">Scope</th><th scope="col">Implementation</th></tr></thead>
   <tbody>
     <tr><td>Yamaha YM2151 / YM2164</td><td>OPM / OPP</td><td>Register-level integer core; YM2151-derived per-lane FM4 renderer with eight algorithms, individual operator envelopes, feedback, LFO, noise, YM3012 quantization and a register patch editor. <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/FM4_OPM.md">Integration notes</a>.</td></tr>
+    <tr><td>Yamaha YM2414</td><td>OPZ / TX81Z</td><td>Register-level core with a selectable FM4 backend and register patch editor. The tracker voice feeds the lane mixer in mono. <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/FM4_OPZ.md">Integration notes</a>.</td></tr>
     <tr><td>NEC &micro;PD933</td><td>Casio CZ</td><td>Opt-in integer phase-distortion path at 40 kHz; six independent eight-stage envelopes across two oscillator lines, interrupt-driven stage progression and explicit sustain/end positions. Tone editor with supported SysEx file/hex import and export. <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-app/src/cz_ui.rs">Editor source</a>.</td></tr>
     <tr><td>Ensoniq ES5505</td><td>OTIS</td><td>Standalone register-level core adapted from the permitted BSD-licensed MAME implementation, with shared polyphase reconstruction. <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/crates/leviathan-dsp/src/es5505.rs">Core source</a>.</td></tr>
     <tr><td>Yamaha YM2612 / YM3438</td><td>OPN2 / Genesis</td><td>Work in progress: independent native DAC transfer, source interface and reconstruction, with provisional motherboard and television-speaker models. The full OPN2 register engine requires a separate source import; it is not yet a selectable tracker instrument. <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/GENESIS_MODULAR.md">Modular design</a>.</td></tr>
@@ -201,12 +245,12 @@
     <li><span class="block-id">C</span><b>Circuit model</b><small>tracking filter / board output</small></li>
     <li><span class="block-id">D</span><b>Reproduction</b><small>optional speaker / room coloration</small></li>
   </ol>
-  <figcaption><b>Fig. 5.</b> Illustrative composition. Native chip conversion is distinct from a host-rate PCM effect; the individual output processors need not be coupled to a single instrument or enabled together.</figcaption>
+  <figcaption><b>Fig. 6.</b> Illustrative composition. Native chip conversion is distinct from a host-rate PCM effect; the individual output processors need not be coupled to a single instrument or enabled together.</figcaption>
 </figure>
-<p>The Genesis study separates the NMOS ladder transfer, motherboard output revisions and CRT speaker models, rather than embedding a nostalgic sound in an FM voice. These output modules are available as standalone DSP components; their general rack integration is still separate work.</p>
+<p>The Genesis study separates the NMOS ladder transfer, motherboard output revisions and CRT speaker models, rather than embedding a nostalgic sound in an FM voice. These output modules are available as standalone DSP components. Patch Studio also offers independent nodes for the host PCM DAC, motherboard and CRT speaker models.</p>
 <p>For early jungle production techniques, VarSampler now offers sample-backed cyclic or quadrature grain playback, independent source speed and pitch, freeze, and selectable S950-style 12-bit clocked conversion, S1000-style cyclic repetition and six-pole tracking filtration. An H3000-inspired stereo dual-delay pitch splicer is independently available as a lane insert, with note-relative pitch, splice period and wet mix. These are historical processing approximations, not measured Akai or Eventide hardware reproductions.</p>
 <p class="source"><a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/JUNGLE_SAMPLER.md">Jungle sampler integration</a> · <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/H3000_LIVE_SPLICE.md">Live pitch splice</a></p>
-<p>The implemented lane settings are persisted and applied through the native live and WAV-rendering paths. Delay history is host-owned and preallocated, and the rack retains its compile-time memory budget. Optional processing is explicit, rather than imposing undocumented stereo or timbral changes. Native OPM, Jungle and splice configurations are not supported by the current Heavy/hvcc export path.</p>
+<p>The implemented lane settings are persisted and applied through the native live and WAV-rendering paths. Delay history is host-owned and preallocated, and the rack retains its compile-time memory budget. Optional processing is explicit, rather than imposing undocumented stereo or timbral changes. Heavy/hvcc export includes lane and master EQ and Drive and floating-point BEND/Echo. Native OPM and OPZ, Jungle extensions and live pitch splice still require native playback or WAV rendering.</p>
 </section>
 
 <section id="repos">
@@ -215,7 +259,7 @@
 <p>Selected <a href="https://github.com/JosiahAlanLee?tab=repositories">public repositories on GitHub</a>. These are design and development projects at different stages of maturity; implementation details and current limitations are documented in the repositories.</p>
 <ul class="repos">
   <li><a class="name" href="https://github.com/JosiahAlanLee/Leviathan">Leviathan</a><span class="meta">Rust · BSD-3-Clause</span>
-    <p>An experimental audio/visual tracker combining register-level chip synthesis studies, modular sampling and effects, sequencing, shader feedback, and software-to-hardware synchronization. Includes the <a href="#instruments">instrument studies</a> and <a href="#lab">ByteBus Studio control plane</a>. The design emphasizes predictable timing, repeatable renders, and separation of real-time audio from other work.</p></li>
+    <p>An experimental audio/visual tracker combining register-level chip synthesis studies, modular sampling and effects, sequencing, shader feedback, and software-to-hardware synchronization. Includes the <a href="#instruments">instrument studies</a> and <a href="#lab">ByteBus Studio control plane</a>. The design emphasizes predictable timing, repeatable renders, and separation of real-time audio from other work. The tracker has eight lanes, and Patch Studio graphs run through the same runtime live and in WAV and stem export. See the <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/INSTALL.md">install guide</a> and <a href="https://github.com/JosiahAlanLee/Leviathan/blob/main/docs/GETTING_STARTED.md">first-session guide</a>.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Leviathan_Droid">Leviathan_Droid</a><span class="meta">C++17 · Java · Python · BSD-3-Clause</span>
     <p>An Android synthesizer and MIDI instrument project with ByteBus Studio client health reporting, including experiments with USB audio compatibility and M-Audio Venom integration. The repository also contains an experimental backport of existing upstream Linux USB fixes; see the <a href="https://github.com/JosiahAlanLee/Leviathan_Droid/blob/main/kernel/venom/README.md">kernel/venom README</a>.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Armature">Armature</a><span class="meta">Rust</span>
@@ -223,13 +267,13 @@
   <li><a class="name" href="https://github.com/JosiahAlanLee/DSP_Emulation">DSP_Emulation</a><span class="meta">C++ · BSD-3-Clause</span>
     <p>Experimental instruments and effects for VCV Rack and Pure Data, informed by vintage Ensoniq, Kurzweil, and Casio architectures. These are interpretations and emulation studies, not claims of circuit-level equivalence.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Gorgon">Gorgon</a><span class="meta">Python · C++ · BSD-3-Clause</span>
-    <p>A tracker and clocking experiment for coordinating HydraPy visuals, VCV Rack patches, and physical modular synthesizers using CV, gates, and ByteBus routing, with a client for the shared Studio health protocol.</p></li>
+    <p>A tracker and clocking experiment for coordinating HydraPy visuals, VCV Rack patches, and physical modular synthesizers using CV, gates, and ByteBus routing, with a client for the shared Studio health protocol. Its <a href="https://github.com/JosiahAlanLee/Gorgon/blob/main/spec/soundlink-udp-v1.md">SoundLink snapshot specification</a> describes how tools can exchange held tracker state over loopback.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/doom-hydrapy">doom-hydrapy</a><span class="meta">C · Python · GPL-2.0</span>
     <p>An experiment routing a doomgeneric/Freedoom framebuffer into HydraPy for live visual processing.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/hydrapy">hydrapy</a><span class="meta">Python · GLSL · AGPL-3.0-or-later</span>
-    <p>A Python adaptation of the Hydra live-coding video synthesizer, with experiments in sequencing, feedback, and synchronization with modular hardware.</p></li>
+    <p>A Python adaptation of the Hydra live-coding video synthesizer, with experiments in sequencing, feedback, and synchronization with modular hardware. Live patches can use <a href="https://github.com/JosiahAlanLee/hydrapy/blob/main/docs/bridge-gorglnk2-bytebus.md">SoundLink and ByteBus signals</a>, and the SimTexture exporter generates shaders for the UZDoom engine fork.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/HydraPy_Diffusion">HydraPy_Diffusion</a><span class="meta">Python · PyTorch</span>
-    <p>Experiments combining shader-generated imagery, diffusion models, and multi-view conditioning for game textures.</p></li>
+    <p>Experiments combining shader-generated imagery, diffusion models, and multi-view conditioning for game textures. The process notes also cover painted skins and measuring changes to audio mixes.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/null_run">null_run</a><span class="meta">Python · ZScript · C · GPL-3.0</span>
     <p>An independent survival-horror game in development using Freedoom and a modified UZDoom engine, with procedural assets and experimental sound design.</p></li>
   <li><a class="name" href="https://github.com/JosiahAlanLee/Codex-Intervallorum">Codex-Intervallorum</a><span class="meta">Python · C99 · SVG</span>
