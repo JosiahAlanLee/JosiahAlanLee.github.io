@@ -260,3 +260,18 @@ figcaption b, caption b { margin-inline-end: .35em; }
   .packet-strip { font-size: clamp(.57rem, 2.6vw, .67rem); }
   .packet-strip small { font-size: clamp(.55rem, 2.3vw, .62rem); }
 }
+
+/* Tables with a long prose column: on narrow screens each row becomes an entry,
+   its two short cells on one line and the prose at full width beneath them. */
+@media screen and (max-width: 52rem) {
+  .stacks table, .stacks tbody { display: block; }
+  .stacks caption { display: block; }
+  .stacks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stacks { position: relative; }
+  .stacks tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1.25rem; padding: .7rem 0 .8rem; border-bottom: 1px solid var(--rule); }
+  .stacks tbody tr:first-child { border-top: 1px solid var(--strong-rule); }
+  .stacks tbody tr:last-child { border-bottom: 0; }
+  .stacks td { padding: 0; border: 0; min-width: 0; }
+  .stacks td:first-child { white-space: normal; }
+  .stacks td:last-child { flex: 0 0 100%; }
+}
